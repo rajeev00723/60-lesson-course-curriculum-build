@@ -1,0 +1,129 @@
+<svg viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg" font-family="'SF Mono', 'Fira Code', 'Consolas', monospace">
+  <defs>
+    <style>
+      .label     { font-size: 13px; fill: #e2e8f0; }
+      .sublabel  { font-size: 11px; fill: #94a3b8; }
+      .time-tick { font-size: 10px; fill: #475569; }
+      .header    { font-size: 12px; letter-spacing: 0.08em; }
+      .title     { font-size: 16px; fill: #f1f5f9; font-weight: 600; letter-spacing: 0.02em; }
+      .elapsed   { font-size: 13px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="860" height="420" fill="#0f172a" rx="12"/>
+
+  <!-- Title bar -->
+  <rect x="0" y="0" width="860" height="52" fill="#1e293b" rx="12"/>
+  <rect x="0" y="40" width="860" height="12" fill="#1e293b"/>
+  <text x="430" y="33" text-anchor="middle" class="title">Sequential vs Concurrent — Same 3 Tasks, Same 2s Sleep</text>
+
+  <!-- ─── LEFT PANEL: Sequential ─────────────────────────────────────────────── -->
+  <rect x="20" y="62" width="390" height="338" fill="#0c1524" rx="8" stroke="#1e293b" stroke-width="1"/>
+
+  <text x="215" y="86" text-anchor="middle" class="header" fill="#ef4444">SEQUENTIAL  ·  await one at a time</text>
+
+  <!-- Time axis line -->
+  <line x1="110" y1="280" x2="380" y2="280" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Time labels: 0s, 2s, 4s, 6s -->
+  <text x="110" y="295" text-anchor="middle" class="time-tick">0s</text>
+  <text x="200" y="295" text-anchor="middle" class="time-tick">2s</text>
+  <text x="290" y="295" text-anchor="middle" class="time-tick">4s</text>
+  <text x="380" y="295" text-anchor="middle" class="time-tick">6s</text>
+
+  <!-- Tick marks -->
+  <line x1="110" y1="277" x2="110" y2="283" stroke="#475569" stroke-width="1"/>
+  <line x1="200" y1="277" x2="200" y2="283" stroke="#475569" stroke-width="1"/>
+  <line x1="290" y1="277" x2="290" y2="283" stroke="#475569" stroke-width="1"/>
+  <line x1="380" y1="277" x2="380" y2="283" stroke="#475569" stroke-width="1"/>
+
+  <!-- Alpha bar: 0→2s -->
+  <text x="100" y="136" text-anchor="end" class="sublabel" fill="#3b82f6">Alpha</text>
+  <rect x="110" y="120" width="90" height="28" fill="#3b82f6" rx="4" opacity="0.85"/>
+  <text x="155" y="139" text-anchor="middle" font-size="11" fill="#fff">await sleep(2)</text>
+
+  <!-- Alpha idle: 2→6s  -->
+  <rect x="200" y="120" width="180" height="28" fill="#1e293b" rx="4" opacity="0.5"/>
+  <text x="290" y="139" text-anchor="middle" font-size="10" fill="#475569">not started yet / done</text>
+
+  <!-- Beta bar: 2→4s -->
+  <text x="100" y="186" text-anchor="end" class="sublabel" fill="#8b5cf6">Beta</text>
+  <rect x="110" y="170" width="90" height="28" fill="#1e293b" rx="4" opacity="0.5"/>
+  <text x="155" y="189" text-anchor="middle" font-size="10" fill="#475569">waiting…</text>
+  <rect x="200" y="170" width="90" height="28" fill="#8b5cf6" rx="4" opacity="0.85"/>
+  <text x="245" y="189" text-anchor="middle" font-size="11" fill="#fff">await sleep(2)</text>
+  <rect x="290" y="170" width="90" height="28" fill="#1e293b" rx="4" opacity="0.5"/>
+  <text x="335" y="189" text-anchor="middle" font-size="10" fill="#475569">done</text>
+
+  <!-- Gamma bar: 4→6s -->
+  <text x="100" y="236" text-anchor="end" class="sublabel" fill="#10b981">Gamma</text>
+  <rect x="110" y="220" width="180" height="28" fill="#1e293b" rx="4" opacity="0.5"/>
+  <text x="200" y="239" text-anchor="middle" font-size="10" fill="#475569">waiting…</text>
+  <rect x="290" y="220" width="90" height="28" fill="#10b981" rx="4" opacity="0.85"/>
+  <text x="335" y="239" text-anchor="middle" font-size="11" fill="#fff">await sleep(2)</text>
+
+  <!-- Total elapsed pill -->
+  <rect x="60" y="305" width="320" height="32" fill="#2d1515" rx="6" stroke="#ef4444" stroke-width="1" opacity="0.9"/>
+  <text x="220" y="326" text-anchor="middle" class="elapsed" fill="#ef4444">Total: ~6.0 seconds  (2 + 2 + 2)</text>
+
+  <!-- Sequential annotation -->
+  <text x="215" y="358" text-anchor="middle" font-size="11" fill="#64748b">One task finishes before the next begins.</text>
+  <text x="215" y="374" text-anchor="middle" font-size="11" fill="#64748b">The event loop is fully drained between tasks.</text>
+
+  <!-- ─── RIGHT PANEL: Concurrent ────────────────────────────────────────────── -->
+  <rect x="450" y="62" width="390" height="338" fill="#0c1524" rx="8" stroke="#1e293b" stroke-width="1"/>
+
+  <text x="645" y="86" text-anchor="middle" class="header" fill="#22c55e">CONCURRENT  ·  asyncio.gather()</text>
+
+  <!-- Time axis line (right) — only 0s to 2s shown with same scale as 0→6 but stretched -->
+  <!-- We'll scale: 0=110, 2s=380 on a 0-6s scale → 2s mark = 110 + 90 = 200 px for proportional feel -->
+  <!-- For concurrent panel, let's use: 0s=540, 2s=810 which gives 270px per 2s -->
+  <line x1="540" y1="280" x2="810" y2="280" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="540" y="295" text-anchor="middle" class="time-tick">0s</text>
+  <text x="675" y="295" text-anchor="middle" class="time-tick">1s</text>
+  <text x="810" y="295" text-anchor="middle" class="time-tick">2s</text>
+
+  <line x1="540" y1="277" x2="540" y2="283" stroke="#475569" stroke-width="1"/>
+  <line x1="675" y1="277" x2="675" y2="283" stroke="#475569" stroke-width="1"/>
+  <line x1="810" y1="277" x2="810" y2="283" stroke="#475569" stroke-width="1"/>
+
+  <!-- All three bars start at same time, same width (2s = full panel) -->
+  <!-- Alpha -->
+  <text x="530" y="136" text-anchor="end" class="sublabel" fill="#3b82f6">Alpha</text>
+  <rect x="540" y="120" width="270" height="28" fill="#3b82f6" rx="4" opacity="0.85"/>
+  <text x="675" y="139" text-anchor="middle" font-size="11" fill="#fff">await sleep(2) — yields to loop →</text>
+
+  <!-- Beta -->
+  <text x="530" y="186" text-anchor="end" class="sublabel" fill="#8b5cf6">Beta</text>
+  <rect x="540" y="170" width="270" height="28" fill="#8b5cf6" rx="4" opacity="0.85"/>
+  <text x="675" y="189" text-anchor="middle" font-size="11" fill="#fff">await sleep(2) — yields to loop →</text>
+
+  <!-- Gamma -->
+  <text x="530" y="236" text-anchor="end" class="sublabel" fill="#10b981">Gamma</text>
+  <rect x="540" y="220" width="270" height="28" fill="#10b981" rx="4" opacity="0.85"/>
+  <text x="675" y="239" text-anchor="middle" font-size="11" fill="#fff">await sleep(2) — yields to loop →</text>
+
+  <!-- Resume tick at t=2 -->
+  <line x1="810" y1="108" x2="810" y2="252" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/>
+  <text x="814" y="116" font-size="10" fill="#fbbf24">all</text>
+  <text x="814" y="128" font-size="10" fill="#fbbf24">done</text>
+
+  <!-- Total elapsed pill -->
+  <rect x="490" y="305" width="320" height="32" fill="#052e16" rx="6" stroke="#22c55e" stroke-width="1" opacity="0.9"/>
+  <text x="650" y="326" text-anchor="middle" class="elapsed" fill="#22c55e">Total: ~2.0 seconds  (max, not sum)</text>
+
+  <!-- Concurrent annotation -->
+  <text x="645" y="358" text-anchor="middle" font-size="11" fill="#64748b">All three tasks yield immediately — the loop</text>
+  <text x="645" y="374" text-anchor="middle" font-size="11" fill="#64748b">waits once, for the longest task.</text>
+
+  <!-- Arrow between panels -->
+  <text x="430" y="215" text-anchor="middle" font-size="22" fill="#22c55e" opacity="0.6">→</text>
+  <text x="430" y="235" text-anchor="middle" font-size="10" fill="#475569">3×</text>
+  <text x="430" y="248" text-anchor="middle" font-size="10" fill="#475569">faster</text>
+
+  <!-- Bottom footnote -->
+  <rect x="20" y="408" width="820" height="1" fill="#1e293b"/>
+  <text x="430" y="416" text-anchor="middle" font-size="10" fill="#334155">asyncio — one thread, cooperative yielding — concurrent but not parallel</text>
+</svg>
